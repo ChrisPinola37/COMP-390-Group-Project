@@ -7,6 +7,7 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
+import io.github.group_project.engine.Engine;
 import io.github.group_project.engine.entity.Entity;
 
 public class MazePlayer extends Entity {
@@ -25,7 +26,9 @@ public class MazePlayer extends Entity {
     float sprint = 1;
 
      // Speed power-up
-private float speedBoostTimer = 0;
+    private float speedBoostTimer = 0;
+
+    public int bombs = 1;
 
 public void activateSpeedBoost() {
     speedBoostTimer = 20f;
@@ -158,6 +161,12 @@ public void activateSpeedBoost() {
         }
         position.set(Math.round(position.x),Math.round(position.y));
         position2.set(Math.round(position.x),Math.round(position.y));
+
+        if (Gdx.input.isKeyPressed(Input.Keys.SPACE) && bombs > 0)
+        {
+            Engine.spawnEntity(PlayerBomb.class, position.x, position.y).Throw((walkDir == "right" ? 1 : 0));
+            bombs--;
+        }
     }
         super.Update();
     }

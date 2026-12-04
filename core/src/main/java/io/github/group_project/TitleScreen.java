@@ -104,8 +104,8 @@ public class TitleScreen {
         layout.setText(audFont, "Use - and + to control volume.");
         audFont.draw(batch, layout, (width - layout.width) / 2, 20);
         //controls and game info at bottom of screen
-        layout.setText(hintFont, "Arrow Keys to Move, Hold SHIFT to Sprint. Collect the gold key, and return back to the Star!");
-        hintFont.draw(batch, layout, (width - layout.width) / 2, 40);
+        layout.setText(hintFont, "Arrow Keys to Move, Hold SHIFT to Sprint. Collect the gold key, and return back to the Star!\nPress SPACE to throw a bomb that destroys a wall. You only have one, so use it wisely!");
+        hintFont.draw(batch, layout, (width - layout.width) / 2, 55);
     }
     
     public void dispose() {

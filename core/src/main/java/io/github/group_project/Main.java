@@ -79,19 +79,20 @@ public class Main extends ApplicationAdapter {
       
 
         
-        /**MazeGenerator.generateMaze("level1.bin");
+        /*MazeGenerator.generateMaze("level1.bin");
         MazeGenerator.generateMaze("level2.bin");
         MazeGenerator.generateMaze("level3.bin");
         MazeGenerator.generateMaze("level4.bin");
         MazeGenerator.generateMaze("level5.bin");*/
+        MazeGenerator.generateMaze("level6.bin",5);
         
 
-        LevelManager.startLevel(1);
+        LevelManager.startLevel(5);
         Engine.spawnEntity(PlayerNameManager.class, 0, 0);
     }
  //stops music from looping when restarting
     public void restartGame() {
-    LeaderboardManager.resetScore();
+   // LeaderboardManager.resetScore();
     AudioManager.instance.stopMusic();
     Engine.entities.clear();
     create();
