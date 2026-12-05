@@ -14,7 +14,7 @@ import java.sql.*;
 public class LeaderboardManager {
 
     private static final String FILE_NAME = "maze_leaderboard";
-    private static int currentScore = 0;
+    private static int currentScore = 500;
     private static int playerID = 0;
     private static String playerName = "Player";
 

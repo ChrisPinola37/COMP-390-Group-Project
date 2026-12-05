@@ -3,6 +3,7 @@ package io.github.group_project.gameplay.entities;
 
 import com.badlogic.gdx.math.Rectangle;
 import io.github.group_project.engine.entity.Entity;
+import io.github.group_project.gameplay.LeaderboardManager;
 import io.github.group_project.engine.Engine;
 
 public class MazeSpeedBoost extends Entity {
@@ -30,6 +31,7 @@ public class MazeSpeedBoost extends Entity {
                 MazePlayer player = (MazePlayer) Engine.entities.get(playerID);
                 System.out.println("SPEED BOOST ACTIVATED!"); 
                 player.activateSpeedBoost();
+                LeaderboardManager.addPoints(50);
                 destroyed = true;
             }
         }

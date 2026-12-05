@@ -38,6 +38,7 @@ public class MazeSilverKey extends Entity {
                 MazeSilverBlock silverBlockEntity = (MazeSilverBlock) Engine.entities.get(silverID);
                 silverBlockEntity.destroyed = true;
                 Engine.clean();
+                LeaderboardManager.addPoints(25);
                 silverID = Engine.getFirstEntityIDOfType("Silver Block");
             }
             destroyed = true;

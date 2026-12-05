@@ -31,7 +31,7 @@ public class Entity {
 
     public static Vector2 position2 = new Vector2();
 
-    private List<Entity> colliding = new ArrayList<Entity>(); //If a collision check is done, all colliding entities will be stored here
+    public List<Entity> colliding = new ArrayList<Entity>(); //If a collision check is done, all colliding entities will be stored here
 
     public String getName() //Used to compare queryEntity with entityName for unique entity collision
     { 
