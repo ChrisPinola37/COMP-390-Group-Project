@@ -6,7 +6,7 @@ import io.github.group_project.gameplay.entities.Victory;
 
 public class LevelManager {
     static public int level = 0;
-    static public String[] levelList = {"level1.bin","level2.bin","level3.bin","level4.bin","level5.bin","level6.bin"};
+    static public String[] levelList = {"level1.bin","level2.bin","level3.bin","level4.bin","level5.bin"};
 
     public static void startLevel(int level)
     {

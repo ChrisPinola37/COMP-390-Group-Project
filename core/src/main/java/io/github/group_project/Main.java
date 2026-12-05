@@ -78,16 +78,15 @@ public class Main extends ApplicationAdapter {
         AudioManager.instance.playMusic(0.085f);
       
 
-        
-        /*MazeGenerator.generateMaze("level1.bin");
-        MazeGenerator.generateMaze("level2.bin");
-        MazeGenerator.generateMaze("level3.bin");
-        MazeGenerator.generateMaze("level4.bin");
-        MazeGenerator.generateMaze("level5.bin");*/
-        MazeGenerator.generateMaze("level6.bin",5);
+        /*
+        MazeGenerator.generateMaze("level1.bin",1);
+        MazeGenerator.generateMaze("level2.bin",2);
+        MazeGenerator.generateMaze("level3.bin",3);
+        MazeGenerator.generateMaze("level4.bin",4);
+        */
         
 
-        LevelManager.startLevel(5);
+        LevelManager.startLevel(0);
         Engine.spawnEntity(PlayerNameManager.class, 0, 0);
     }
  //stops music from looping when restarting

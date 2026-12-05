@@ -2,6 +2,7 @@ background_music.mp3
 basic_key.png
 black_hole_0.png
 black_hole_1.png
+bomb.png
 defeat_left.png
 defeat_right.png
 down.png
@@ -17,6 +18,7 @@ levels/level2.bin
 levels/level3.bin
 levels/level4.bin
 levels/level5.bin
+levels/level6.bin
 libgdx.png
 lose.wav
 lose_demo.png

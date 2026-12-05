@@ -43,10 +43,10 @@ public class MazeGenerator { //Handles the logic for generating a level's layout
         allCells.clear();
         //Which cell the player starts on
         int startX = 0;
-        int startY = Engine.random.nextInt(rows);
+        int startY = 1 + Engine.random.nextInt(rows - 1);//Bottom left cell instantly kills the player when the maze loads for some reason???
 
         int keyX = columns-1;
-        int keyY = Engine.random.nextInt(rows);
+        int keyY = Engine.random.nextInt(rows); 
 
         for (int y = 0; y < rows; y++) //Create a grid of cells
         {
@@ -579,11 +579,6 @@ public class MazeGenerator { //Handles the logic for generating a level's layout
             }
         }
 
-        Cell enemySpawnCell = keyPath.get(Math.clamp(35, 0, keyPath.size()-1));
-
-        int enemyX = enemySpawnCell.x;
-        int enemyY = enemySpawnCell.y;
-
         int powerupX = 1 + Engine.random.nextInt(columns-1);
         int powerupY = 1 + Engine.random.nextInt(rows-1);
 
@@ -614,8 +609,6 @@ public class MazeGenerator { //Handles the logic for generating a level's layout
             dos.writeInt(keyY); //Key Y Coordinate
             dos.writeInt(powerupX); //Powerup X Coordinate
             dos.writeInt(powerupY); //Powerup Y Coordinate
-            dos.writeInt(enemyX);
-            dos.writeInt(enemyY);
             dos.writeInt(walls.size()); //Amount of walls
             //End of Header
 
@@ -650,8 +643,6 @@ public class MazeGenerator { //Handles the logic for generating a level's layout
         int startY = 0;
         int keyX = 0;
         int keyY = 0;
-        int enemyX = 0;
-        int enemyY = 0;
         int powerupX = 0;
         int powerupY = 0;
         try (DataInputStream dis = new DataInputStream(new FileInputStream("levels/" + filePath)))
@@ -664,9 +655,6 @@ public class MazeGenerator { //Handles the logic for generating a level's layout
             keyY = dis.readInt();
             System.out.println("Start coordinates: " + startX + "," + startY);
             System.out.println("Key coordinates: " + keyX + "," + keyY);
-
-            enemyX = dis.readInt();
-            enemyY = dis.readInt();
 
             powerupX = dis.readInt();
             powerupY = dis.readInt();
@@ -715,12 +703,12 @@ public class MazeGenerator { //Handles the logic for generating a level's layout
         {
             e.printStackTrace();
         }
-        loadMaze(walls, startX,startY,keyX,keyY, enemyX, enemyY);
+        loadMaze(walls, startX,startY,keyX,keyY);
     }
 
-    public static void loadMaze(List<Boolean> walls,int startX, int startY, int keyX, int keyY, int enemyX, int enemyY)
+    public static void loadMaze(List<Boolean> walls,int startX, int startY, int keyX, int keyY)
     {
-        
+        /*
         if (LevelManager.level == 1) {
             Engine.spawnEntity(MazeTrapTile.class, 6*gridSize, 0*gridSize);
             Engine.spawnEntity(MazeTrapTile.class, 4*gridSize, 2*gridSize);
@@ -793,7 +781,7 @@ public class MazeGenerator { //Handles the logic for generating a level's layout
             Engine.spawnEntity(MazeSilverKey.class, 0*gridSize, 3*gridSize);
             Engine.spawnEntity(MazeKey.class, 1*gridSize, 0*gridSize);
         }
-       
+       */
 
         for (int i = 0; i < walls.size(); i++)
         {
@@ -825,16 +813,16 @@ public class MazeGenerator { //Handles the logic for generating a level's layout
                 }
             }
         }
-        if(LevelManager.level != 4)
-            Engine.spawnEntity(MazeKey.class, keyX * gridSize, keyY * gridSize);
-        else
-            Engine.spawnEntity(MazeBlackHole.class, 0*gridSize, 7*gridSize);
+        Engine.spawnEntity(MazeKey.class, keyX * gridSize, keyY * gridSize);
+        if(LevelManager.level == 4)
+            Engine.spawnEntity(MazeBlackHole.class, columns/2*gridSize, rows/2*gridSize);
+        
         
         //Spawn the player
         Engine.spawnEntity(MazePlayer.class, (startX*gridSize) + 16, (startY*gridSize) + 2);
         Engine.spawnEntity(MazeGoal.class, (startX*gridSize) + 16, (startY*gridSize) + 32);
         
-        Engine.spawnEntity(MazeEnemy.class, enemyX*gridSize + 2, enemyY*gridSize + 2);
+        Engine.spawnEntity(MazeEnemy.class, (keyX*gridSize)+2, (keyY*gridSize)+2);
     }
 }
 
