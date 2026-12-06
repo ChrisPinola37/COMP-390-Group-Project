@@ -9,6 +9,7 @@ import com.badlogic.gdx.math.Vector2;
 
 import io.github.group_project.engine.Engine;
 import io.github.group_project.engine.entity.Entity;
+import io.github.group_project.gameplay.WetGround; 
 
 public class MazePlayer extends Entity {
 
@@ -29,6 +30,10 @@ public class MazePlayer extends Entity {
     private float speedBoostTimer = 0;
 
     public int bombs = 1;
+
+    private float lastFeetX, lastFeetY;
+    private float stepDistance = 0f;
+    private static final float STEP_LENGTH = 18f;
 
 public void activateSpeedBoost() {
     speedBoostTimer = 20f;
@@ -161,6 +166,22 @@ public void activateSpeedBoost() {
         }
         //position.set(Math.round(position.x),Math.round(position.y));
         position2.set(Math.round(position.x),Math.round(position.y));
+
+        //ripple effect at player feet
+        float feetX = position.x + 32;
+        float feetY = position.y;
+        float moved = Vector2.dst(lastFeetX, lastFeetY, feetX, feetY);
+        if (moved > 0.01f && moved < 50f) {
+            stepDistance += moved;
+            if (stepDistance >= STEP_LENGTH) {
+                stepDistance = 0f;
+                if (WetGround.instance != null) {
+                    WetGround.instance.spawnFootRipple(feetX, feetY);
+                }
+            }
+        }
+        lastFeetX = feetX;
+        lastFeetY = feetY;
 
         if (Gdx.input.isKeyPressed(Input.Keys.SPACE) && bombs > 0)
         {

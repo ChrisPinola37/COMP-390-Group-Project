@@ -25,6 +25,7 @@ import io.github.group_project.gameplay.LevelManager;
 import io.github.group_project.gameplay.LeaderboardManager;
 import com.badlogic.gdx.Input.TextInputListener;
 import com.badlogic.gdx.InputAdapter;
+import io.github.group_project.gameplay.WetGround;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {
@@ -32,12 +33,18 @@ public class Main extends ApplicationAdapter {
     private boolean showLeaderboard = false;
     private TitleScreen titleScreen;
     private boolean onTitleScreen = true;
+    private WetGround wetGround;
 
     @Override
     public void create() {
         if (titleScreen == null) {
             titleScreen = new TitleScreen();
         }
+
+        if (wetGround == null) {
+            wetGround = new WetGround(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), 3, 12345L);
+        }
+
        try {
             Engine.db = Database.production();
             DatabaseInitializer.initialize(Engine.db);
@@ -152,10 +159,16 @@ public class Main extends ApplicationAdapter {
             Engine.entities.get(i).Update();
         
         }
+    
         Engine.clean();//Clean entities marked as destroyed
+        
+        wetGround.update(Gdx.graphics.getDeltaTime());
 
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
         Engine.spriteBatch.begin();
+
+        wetGround.draw(Engine.spriteBatch);              
+
         //Loop through every entity and run their draw logic
         for (int i = 0; i < Engine.entities.size(); i++)
         {
@@ -176,6 +189,9 @@ public class Main extends ApplicationAdapter {
         if (titleScreen != null) {
             titleScreen.dispose();
         }
+        if (wetGround != null) {
+            wetGround.dispose();
+        }                             
 
         Engine.spriteBatch.dispose();
 
