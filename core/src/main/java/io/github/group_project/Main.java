@@ -91,7 +91,7 @@ public class Main extends ApplicationAdapter {
     }
  //stops music from looping when restarting
     public void restartGame() {
-   // LeaderboardManager.resetScore();
+    LeaderboardManager.resetScore();
     AudioManager.instance.stopMusic();
     Engine.entities.clear();
     create();

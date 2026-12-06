@@ -19,7 +19,9 @@ import io.github.group_project.gameplay.entities.MazePlayer;
 import io.github.group_project.gameplay.entities.MazeSpeedBoost;
 import io.github.group_project.gameplay.entities.MazeSpikeTrap;
 import io.github.group_project.gameplay.entities.MazeWall;
-import io.github.group_project.gameplay.entities.MazeEnemy;
+import io.github.group_project.gameplay.entities.MazeEnemyGreen;
+import io.github.group_project.gameplay.entities.MazeEnemyRed;
+import io.github.group_project.gameplay.entities.MazeEnemyBlue;
 import io.github.group_project.gameplay.entities.MazeTrapTile;
 import io.github.group_project.gameplay.entities.MazeFireShooter;
 import io.github.group_project.gameplay.entities.MazeBlackHole;
@@ -601,7 +603,7 @@ public class MazeGenerator { //Handles the logic for generating a level's layout
             }
         }
 
-        try (DataOutputStream dos = new DataOutputStream(new FileOutputStream("levels/" + filePath))) {
+        try (DataOutputStream dos = new DataOutputStream(new FileOutputStream("assets/levels/" + filePath))) {
             //Header
             dos.writeInt(startX); //Player Starting X
             dos.writeInt(startY); //Player Starting Y
@@ -822,7 +824,12 @@ public class MazeGenerator { //Handles the logic for generating a level's layout
         Engine.spawnEntity(MazePlayer.class, (startX*gridSize) + 16, (startY*gridSize) + 2);
         Engine.spawnEntity(MazeGoal.class, (startX*gridSize) + 16, (startY*gridSize) + 32);
         
-        Engine.spawnEntity(MazeEnemy.class, (keyX*gridSize)+2, (keyY*gridSize)+2);
+        if(LevelManager.level == 3) 
+            Engine.spawnEntity(MazeEnemyBlue.class, (keyX*gridSize)+2, (keyY*gridSize)+2);
+        else if(LevelManager.level == 4)
+            Engine.spawnEntity(MazeEnemyRed.class, (keyX*gridSize)+2, (keyY*gridSize)+2);
+        else
+            Engine.spawnEntity(MazeEnemyGreen.class, (keyX*gridSize)+2, (keyY*gridSize)+2);
     }
 }
 
