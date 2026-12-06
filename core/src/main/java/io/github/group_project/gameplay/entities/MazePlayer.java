@@ -159,7 +159,7 @@ public void activateSpeedBoost() {
         {
             position.add(0, movement.y);
         }
-        position.set(Math.round(position.x),Math.round(position.y));
+        //position.set(Math.round(position.x),Math.round(position.y));
         position2.set(Math.round(position.x),Math.round(position.y));
 
         if (Gdx.input.isKeyPressed(Input.Keys.SPACE) && bombs > 0)
