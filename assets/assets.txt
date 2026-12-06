@@ -2,6 +2,7 @@ background_music.mp3
 basic_key.png
 black_hole_0.png
 black_hole_1.png
+blue_enemy.png
 bomb.png
 defeat_left.png
 defeat_right.png
@@ -26,6 +27,7 @@ player_left_0.png
 player_left_1.png
 player_right_0.png
 player_right_1.png
+red_enemy.png
 right.png
 silver_block.png
 silver_key.png
