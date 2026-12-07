@@ -34,9 +34,13 @@ public class Main extends ApplicationAdapter {
     private TitleScreen titleScreen;
     private boolean onTitleScreen = true;
     private WetGround wetGround;
+    private BitmapFont endlessFont;
 
     @Override
     public void create() {
+        if (endlessFont == null) {
+    endlessFont = new BitmapFont();
+}
         if (titleScreen == null) {
             titleScreen = new TitleScreen();
         }
@@ -92,18 +96,26 @@ public class Main extends ApplicationAdapter {
         MazeGenerator.generateMaze("level4.bin",4);
         */
         
-
+        LeaderboardManager.resetScore();
         LevelManager.startLevel(0);
         Engine.spawnEntity(PlayerNameManager.class, 0, 0);
     }
  //stops music from looping when restarting
-    public void restartGame() {
+   public void restartGame() {
+    boolean wasEndless = LevelManager.endlessMode;
+
     LeaderboardManager.resetScore();
     AudioManager.instance.stopMusic();
     Engine.entities.clear();
+    
+    
     create();
-}
 
+    if (wasEndless) {
+        LevelManager.startEndlessMode();
+        Engine.spawnEntity(PlayerNameManager.class, 0, 0);
+    }
+}
      
 
     @Override
@@ -120,15 +132,28 @@ public class Main extends ApplicationAdapter {
             AudioManager.instance.changeVolume(volumeStep);
         }
         //titlescreen loads before game
-        if (onTitleScreen) {
-            int choice = titleScreen.update();
-            if (choice == TitleScreen.PLAY){
-                onTitleScreen = false;
-            } 
-            else if (choice == TitleScreen.QUIT){
-                Gdx.app.exit();
-                return;
-            }
+        
+if (onTitleScreen) {
+    int choice = titleScreen.update();
+
+    if (choice == TitleScreen.PLAY) {
+        LevelManager.endlessMode = false;
+        onTitleScreen = false;
+    }
+    else if (choice == TitleScreen.ENDLESS) {
+        LevelManager.startEndlessMode();
+
+        // Show the player name screen for Endless Mode too
+        Engine.spawnEntity(PlayerNameManager.class, 0, 0);
+
+        onTitleScreen = false;
+        return;
+    }
+    else if (choice == TitleScreen.QUIT) {
+        Gdx.app.exit();
+        return;
+    }
+
 
             ScreenUtils.clear(0.1f, 0.1f, 0.15f, 1f);
             Engine.spriteBatch.begin();
@@ -150,15 +175,32 @@ public class Main extends ApplicationAdapter {
         }
         
         //Loop through every entity and update its logic
-        for (int i = 0; i < Engine.entities.size(); i++)
-        {
-            if (Engine.updateEntities == false)
-            {
-                break;
-            }
-            Engine.entities.get(i).Update();
         
-        }
+for (int i = 0; i < Engine.entities.size(); i++)
+{
+    if (Engine.updateEntities == false) {
+        break;
+    }
+
+
+boolean enteringName = false;
+
+for (Entity entity : Engine.entities) {
+    if (entity instanceof PlayerNameManager) {
+        enteringName = true;
+        break;
+    }
+}
+
+// Don't update the player or enemies during name entry
+if (enteringName &&
+    !(Engine.entities.get(i) instanceof PlayerNameManager)) {
+    continue;
+}
+
+Engine.entities.get(i).Update();
+}
+
     
         Engine.clean();//Clean entities marked as destroyed
         
@@ -174,12 +216,25 @@ public class Main extends ApplicationAdapter {
         {
             Engine.entities.get(i).Draw();
         }
-        //Draw End (For entities who should render things on top)
-        for (int i = 0; i < Engine.entities.size(); i++)
-        {
-            Engine.entities.get(i).DrawEnd();
-        }
-        Engine.spriteBatch.end();
+        
+
+for (int i = 0; i < Engine.entities.size(); i++)
+{
+    Engine.entities.get(i).DrawEnd();
+}
+
+// Show the current Endless Mode level
+if (LevelManager.endlessMode) {
+    endlessFont.setColor(com.badlogic.gdx.graphics.Color.YELLOW);
+    endlessFont.draw(
+        Engine.spriteBatch,
+        "Endless Level: " + LevelManager.endlessLevel,
+        Gdx.graphics.getWidth() - 140,
+        Gdx.graphics.getHeight() - 15
+    );
+}
+
+Engine.spriteBatch.end();
 
     }
     
@@ -192,7 +247,7 @@ public class Main extends ApplicationAdapter {
         if (wetGround != null) {
             wetGround.dispose();
         }                             
-
+        endlessFont.dispose();
         Engine.spriteBatch.dispose();
 
         if (Engine.leaderboardFont != null) {
