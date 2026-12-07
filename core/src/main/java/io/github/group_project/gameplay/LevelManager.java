@@ -42,7 +42,7 @@ public class LevelManager {
     System.out.println("Endless Level: " + endlessLevel);
 
     // Generate a new random maze
-    MazeGenerator.generateMaze("endless.bin", 0);
+    MazeGenerator.generateMaze("endless.bin", 2);
 }
 
     public static void advanceLevel() {
