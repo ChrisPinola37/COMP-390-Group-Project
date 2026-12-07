@@ -13,9 +13,10 @@ public class TitleScreen {
     public static final int NONE = 0;
     public static final int PLAY = 1;
     public static final int QUIT = 2;
+    public static final int ENDLESS = 3;
 
     private String title = "KEY MAZE"; 
-    private String[] options = {"Play", "Quit"};
+    private String[] options = {"Play", "Endless Mode", "Quit"};
     private int selected = 0;
 
     private BitmapFont titleFont;
@@ -62,10 +63,20 @@ public class TitleScreen {
                 AudioManager.instance.playSound("star", 0.2f);
                 return PLAY;
             } 
-            if (selected == 1) return QUIT;
-        }
-        return NONE;
+            if (selected == 1) {
+        AudioManager.instance.playSound("star", 0.2f);
+        return ENDLESS;
     }
+
+    if (selected == 2) {
+        return QUIT;
+    }
+}
+
+return NONE;
+}
+            
+        
     //draws text and images to the screen
     public void draw(SpriteBatch batch) {
         float width = Gdx.graphics.getWidth();

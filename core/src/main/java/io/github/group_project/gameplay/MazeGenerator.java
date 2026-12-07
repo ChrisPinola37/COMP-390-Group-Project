@@ -353,7 +353,7 @@ public class MazeGenerator { //Handles the logic for generating a level's layout
                             valid = false;
                         }
                         tries++;
-                    } while (valid == false || tries < 100);
+                    } while (valid == false && tries < 100);
                 break;
                 case SPIKE_VERTICAL:
                    
@@ -603,7 +603,7 @@ public class MazeGenerator { //Handles the logic for generating a level's layout
             }
         }
 
-        try (DataOutputStream dos = new DataOutputStream(new FileOutputStream("assets/levels/" + filePath))) {
+        try (DataOutputStream dos = new DataOutputStream(new FileOutputStream("levels/" + filePath))) {
             //Header
             dos.writeInt(startX); //Player Starting X
             dos.writeInt(startY); //Player Starting Y
